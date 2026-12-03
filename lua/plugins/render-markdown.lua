@@ -1,12 +1,19 @@
+local ft = { "markdown", "vimwiki" }
+
+local features = require("features")
+if features.ai and features.ai.enabled then
+    vim.list_extend(ft, { "codecompanion", "codecompanion_chat_input" })
+end
+
 require("render-markdown").setup({
     enabled = true,
     completions = { lsp = { enabled = true } },
-    file_types = { "markdown", "vimwiki" },
+    file_types = ft,
     latex = { enabled = false }
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "markdown",
+    pattern = ft,
     callback = function(args)
         vim.keymap.set("n", "<leader>mp", "<cmd>RenderMarkdown preview<cr>", {
             desc = "Markdown Preview",

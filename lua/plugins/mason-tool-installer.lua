@@ -58,6 +58,10 @@ local database_tools = {
     "postgres-language-server"
 }
 
+local ai_tools = {
+    "claude-agent-acp"
+}
+
 if features.java and features.java.enabled then
     if features.java.lsp == "jdtls" then
         vim.list_extend(tools, jdtls_tools)
@@ -93,6 +97,10 @@ end
 
 if features.database and features.database.enabled then
     vim.list_extend(tools, database_tools)
+end
+
+if features.ai and features.ai.enabled then
+    vim.list_extend(tools, ai_tools)
 end
 
 require("mason-tool-installer").setup({ ensure_installed = tools })

@@ -47,6 +47,13 @@ if features.markdown and features.markdown.enabled then
     table.insert(plugin_urls, "https://github.com/MeanderingProgrammer/render-markdown.nvim")
 end
 
+if features.ai and features.ai.enabled then
+    table.insert(plugin_urls, {
+        src = "https://www.github.com/olimorris/codecompanion.nvim",
+        version = vim.version.range("^20")
+    })
+end
+
 if features.discord_presence and features.discord_presence.enabled then
     table.insert(plugin_urls, "https://github.com/vyfor/cord.nvim")
 end
@@ -113,6 +120,10 @@ require("plugins.image")
 
 if features.markdown and features.markdown.enabled then
     require("plugins.render-markdown")
+end
+
+if features.ai and features.ai.enabled then
+    require("plugins.ai")
 end
 
 if features.discord_presence and features.discord_presence.enabled then

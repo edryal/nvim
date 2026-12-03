@@ -33,6 +33,9 @@ return {
     database = {
         enabled = true
     },
+    ai = {
+        enabled = true
+    },
     discord_presence = {
         enabled = true
     },

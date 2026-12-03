@@ -4,10 +4,10 @@
 return {
     java = {
         enabled = true,
-        springboot = false,
+        springboot = true,
 
         -- "jdtls" | "intellij"
-        lsp = "intellij"
+        lsp = "jdtls"
     },
     go = {
         enabled = true

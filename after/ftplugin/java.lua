@@ -213,6 +213,9 @@ local function jdtls_setup()
 
     local settings = {
         java = {
+            settings = {
+                url = vim.fn.stdpath("config") .. "/jdtls/settings.prefs",
+            },
             edit = {
                 validateAllOpenBuffersOnChanges = true,
             },
@@ -250,7 +253,7 @@ local function jdtls_setup()
             format = {
                 enabled = true,
                 settings = {
-                    url = vim.fn.stdpath("config") .. "/format-styles/perfect-intellij-formatting.xml",
+                    url = vim.fn.stdpath("config") .. "/format-styles/custom-style.xml",
                     -- url = root_dir .. "/logistica/eclipseCodeStyle.xml",
                 },
             },

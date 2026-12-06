@@ -11,6 +11,7 @@ local plugin_urls = {
     "https://github.com/antosha417/nvim-lsp-file-operations",
     "https://github.com/tpope/vim-fugitive",
     "https://github.com/lewis6991/gitsigns.nvim",
+    "https://github.com/dlyongemallo/diffview-plus.nvim",
     "https://github.com/folke/which-key.nvim",
     "https://github.com/nvim-mini/mini.pairs",
     "https://github.com/rpollard00/endofline-club.nvim",
@@ -40,7 +41,8 @@ local plugin_urls = {
     "https://github.com/vague-theme/vague.nvim",
     "https://github.com/ellisonleao/gruvbox.nvim",
     { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-    { src = "https://github.com/catppuccin/nvim",  name = "catppuccin" }
+    { src = "https://github.com/catppuccin/nvim",  name = "catppuccin" },
+    "https://github.com/dchinmay2/alabaster.nvim",
 }
 
 if features.markdown and features.markdown.enabled then
@@ -100,6 +102,7 @@ require("plugins.catppuccin")
 require("plugins.gruvbox")
 require("plugins.vim-fugitive")
 require("plugins.gitsigns")
+require("plugins.diffview-plus")
 require("plugins.which-key")
 require("plugins.nvim-treesitter")
 require("plugins.outline")

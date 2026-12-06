@@ -62,3 +62,12 @@ end, { desc = "Toggle Claude Code CLI", silent = true })
 vim.keymap.set({ "n", "v" }, "<leader>ax", function()
     return require("codecompanion").cli("#{this}", { focus = false })
 end, { desc = "Send Context to CLI" })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "codecompanion_cli",
+    callback = function(ev)
+        local opts = { buffer = ev.buf, silent = true }
+        vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
+        vim.keymap.set("t", "jk", [[<C-\><C-n>]], opts)
+    end,
+})

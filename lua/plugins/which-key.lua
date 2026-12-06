@@ -25,4 +25,7 @@ require("which-key").setup({
             { "<leader>s", group = "Search" },
         },
     },
+    filter = function(mapping)
+        return mapping.desc ~= "diffview_ignore"
+    end,
 })

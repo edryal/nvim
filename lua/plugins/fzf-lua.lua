@@ -7,6 +7,8 @@ require("fzf-lua").setup({
         builtin = {
             ["ctrl-n"] = "down",
             ["ctrl-p"] = "up",
+            ["<PageDown>"] = "preview-page-down",
+            ["<PageUp>"] = "preview-page-up",
         },
         fzf = {
             ["home"] = "first",
@@ -17,6 +19,8 @@ require("fzf-lua").setup({
             ["ctrl-a"] = "beginning-of-line",
             ["ctrl-e"] = "end-of-line",
             ["ctrl-q"] = "select-all+accept",
+            ["pgdn"] = "preview-page-down",
+            ["pgup"] = "preview-page-up",
         },
     },
     fzf_colors = true,

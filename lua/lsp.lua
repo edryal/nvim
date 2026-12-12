@@ -23,6 +23,10 @@ if features.rust and features.rust.enabled then
     table.insert(lsps, "taplo")
 end
 
+if features.markdown and features.markdown.enabled then
+    table.insert(lsps, "marksman")
+end
+
 if features.devops and features.devops.enabled then
     vim.list_extend(lsps, { "dockerls", "compose_ls", "yamlls" })
 

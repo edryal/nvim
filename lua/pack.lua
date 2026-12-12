@@ -46,10 +46,11 @@ local plugin_urls = {
 }
 
 if features.markdown and features.markdown.enabled then
-    table.insert(plugin_urls, "https://github.com/MeanderingProgrammer/render-markdown.nvim")
+    table.insert(plugin_urls, "https://github.com/OXY2DEV/markview.nvim")
 end
 
 if features.ai and features.ai.enabled then
+    table.insert(plugin_urls, "https://github.com/HakonHarnes/img-clip.nvim")
     table.insert(plugin_urls, {
         src = "https://www.github.com/olimorris/codecompanion.nvim",
         version = vim.version.range("^20")
@@ -122,7 +123,7 @@ require("plugins.toggleterm")
 require("plugins.image")
 
 if features.markdown and features.markdown.enabled then
-    require("plugins.render-markdown")
+    require("plugins.markview")
 end
 
 if features.ai and features.ai.enabled then

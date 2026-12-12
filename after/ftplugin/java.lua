@@ -292,6 +292,10 @@ local function jdtls_setup()
                 toString = {
                     template = "${object.className}{${member.name()}=${member.value}, ${otherMembers}}",
                 },
+                hashCodeEquals = {
+                    useJava7Objects = true,
+                    useInstanceof = true,
+                },
                 useBlocks = true,
             },
         },

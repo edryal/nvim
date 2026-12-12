@@ -48,6 +48,10 @@ local web_tools = {
     "biome",
 }
 
+local markdown_tools = {
+    "marksman",
+}
+
 local devops_tools = {
     "dockerfile-language-server",
     "docker-compose-language-service",
@@ -89,6 +93,10 @@ end
 
 if features.web and features.web.enabled then
     vim.list_extend(tools, web_tools)
+end
+
+if features.markdown and features.markdown.enabled then
+    vim.list_extend(tools, markdown_tools)
 end
 
 if features.devops and features.devops.enabled then

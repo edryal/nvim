@@ -15,7 +15,7 @@ require("diffview").setup({
     },
     file_panel = {
         listing_style = "tree",
-        win_config = { position = "left", width = 35 },
+        win_config = { position = "left", width = "auto" },
     },
     file_history_panel = {
         stat_style = "both",

@@ -1,3 +1,19 @@
+local img_clip_opts = {
+    prompt_for_file_name = false,
+    template = "[Image]($FILE_PATH)",
+    use_absolute_path = true,
+    dir_path = "/tmp/codecompanion-images",
+    relative_to_current_file = false,
+    insert_mode_after_paste = false,
+}
+
+require("img-clip").setup({
+    filetypes = {
+        codecompanion = img_clip_opts,
+        codecompanion_chat_input = img_clip_opts,
+    },
+})
+
 require("codecompanion").setup({
     adapters = {
         acp = {
@@ -69,5 +85,18 @@ vim.api.nvim_create_autocmd("FileType", {
         local opts = { buffer = ev.buf, silent = true }
         vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
         vim.keymap.set("t", "jk", [[<C-\><C-n>]], opts)
+    end,
+})
+
+-- paste clipboard images into the chat; falls back to normal text paste
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "codecompanion", "codecompanion_chat_input" },
+    callback = function(ev)
+        vim.keymap.set("n", "<leader>ap", "<cmd>PasteImage<cr>", { buffer = ev.buf, desc = "Paste image" })
+        vim.keymap.set("i", "<C-v>", function()
+            if not require("img-clip").paste_image() then
+                vim.api.nvim_feedkeys(vim.keycode("<C-r>+"), "n", false)
+            end
+        end, { buffer = ev.buf, desc = "Paste image or text" })
     end,
 })
